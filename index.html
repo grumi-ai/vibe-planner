@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">🌊 Personal Learning Planner</p>
+        <h1>🌴 Summer Study Planner</h1>
+        <p class="header-message">하늘색 파스텔 톤으로 시원하게 공부 계획을 관리해보세요.</p>
+      </div>
+      <div class="date-card">
+        <span id="todayLabel">오늘</span>
+        <strong id="todayDate">-</strong>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar card">
+        <section class="timer-section">
+          <div class="section-title-row">
+            <h2>⏱ 타이머</h2>
+            <span id="timerModeBadge" class="badge">일반</span>
+          </div>
+
+          <div class="timer-tabs">
+            <button class="tab-button active" data-timer-tab="normal">일반</button>
+            <button class="tab-button" data-timer-tab="pomodoro">포모도로</button>
+          </div>
+
+          <div id="normalTimerOptions" class="timer-options">
+            <label for="customMinutes">시간 설정</label>
+            <div class="time-input-row">
+              <input id="customMinutes" type="number" min="1" max="180" value="30" />
+              <span>분</span>
+            </div>
+            <div class="quick-times">
+              <button data-minutes="25">25분</button>
+              <button data-minutes="30">30분</button>
+              <button data-minutes="45">45분</button>
+              <button data-minutes="60">60분</button>
+            </div>
+          </div>
+
+          <div id="pomodoroInfo" class="pomodoro-info hidden">
+            <p>공부 25분 → 휴식 5분</p>
+            <p>4회 완료 후 긴 휴식 15분</p>
+          </div>
+
+          <div class="timer-display" id="timerDisplay">30:00</div>
+          <p id="timerStatus" class="timer-status">준비 완료</p>
+
+          <div class="timer-controls">
+            <button id="startTimer" class="primary-button">시작</button>
+            <button id="pauseTimer">일시정지</button>
+            <button id="resetTimer">초기화</button>
+          </div>
+        </section>
+
+        <nav class="menu">
+          <button class="menu-button active" data-view="studyNotes">📘 학습 노트</button>
+          <button class="menu-button" data-view="codeNotes">💻 코드 노트</button>
+          <button class="menu-button" data-view="markdownNotes">📝 마크다운 노트</button>
+          <button class="menu-button" data-view="gallery">🖼 이미지 갤러리</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <section id="studyNotes" class="view-panel card active">
+          <div class="section-title-row">
+            <h2>📘 학습 노트</h2>
+            <span class="summer-chip">🍉 Study</span>
+          </div>
+          <div class="form-grid">
+            <input id="studyTitle" type="text" placeholder="노트 제목" />
+            <input id="studyTopic" type="text" placeholder="과목 / 주제" />
+            <textarea id="studyContent" rows="8" placeholder="오늘 공부한 내용을 적어보세요."></textarea>
+            <button id="saveStudyNote" class="primary-button">학습 노트 저장</button>
+          </div>
+          <div id="studyNotesList" class="item-list"></div>
+        </section>
+
+        <section id="codeNotes" class="view-panel card">
+          <div class="section-title-row">
+            <h2>💻 코드 노트</h2>
+            <span class="summer-chip">🌴 Code</span>
+          </div>
+          <div class="form-grid">
+            <input id="codeTitle" type="text" placeholder="코드 제목" />
+            <select id="codeLanguage">
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Python">Python</option>
+              <option value="Java">Java</option>
+              <option value="C">C</option>
+              <option value="기타">기타</option>
+            </select>
+            <textarea id="codeContent" rows="10" class="code-textarea" placeholder="코드를 작성하세요."></textarea>
+            <button id="saveCodeNote" class="primary-button">코드 노트 저장</button>
+          </div>
+          <div id="codeNotesList" class="item-list"></div>
+        </section>
+
+        <section id="markdownNotes" class="view-panel card">
+          <div class="section-title-row">
+            <h2>📝 마크다운 노트</h2>
+            <span class="summer-chip">🏖 Markdown</span>
+          </div>
+          <div class="form-grid">
+            <input id="markdownTitle" type="text" placeholder="마크다운 제목" />
+            <div class="markdown-layout">
+              <textarea id="markdownContent" rows="14" placeholder="# 제목\n\n- 배운 내용\n- 정리할 내용"></textarea>
+              <div id="markdownPreview" class="markdown-preview"></div>
+            </div>
+            <button id="saveMarkdownNote" class="primary-button">마크다운 노트 저장</button>
+          </div>
+          <div id="markdownNotesList" class="item-list"></div>
+        </section>
+
+        <section id="gallery" class="view-panel card">
+          <div class="section-title-row">
+            <h2>🖼 이미지 첨부 갤러리</h2>
+            <span class="summer-chip">📸 Gallery</span>
+          </div>
+          <div class="form-grid">
+            <input id="imageTitle" type="text" placeholder="이미지 제목" />
+            <input id="imageFile" type="file" accept="image/*" />
+            <button id="saveImage" class="primary-button">이미지 추가</button>
+          </div>
+          <div id="galleryList" class="gallery-list"></div>
+        </section>
+      </main>
+
+      <aside class="summary-panel card">
+        <h2>📊 오늘의 기록</h2>
+        <div class="summary-card">
+          <span>오늘 공부 시간</span>
+          <strong id="totalStudyMinutes">0분</strong>
+        </div>
+        <div class="summary-card">
+          <span>완료한 포모도로</span>
+          <strong id="pomodoroCount">0회</strong>
+        </div>
+        <div class="summary-card">
+          <span>학습 노트</span>
+          <strong id="studyNoteCount">0개</strong>
+        </div>
+        <div class="summary-card">
+          <span>코드 노트</span>
+          <strong id="codeNoteCount">0개</strong>
+        </div>
+        <div class="summary-card">
+          <span>마크다운 노트</span>
+          <strong id="markdownNoteCount">0개</strong>
+        </div>
+        <div class="summary-card">
+          <span>첨부 이미지</span>
+          <strong id="imageCount">0개</strong>
+        </div>
+        <button id="clearAllData" class="danger-button">전체 데이터 초기화</button>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
